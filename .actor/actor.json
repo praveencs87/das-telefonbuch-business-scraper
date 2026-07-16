@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "das-telefonbuch-business-scraper",
+    "title": "Das Telefonbuch Business Scraper",
+    "description": "Scrape Das Telefonbuch (Germany) to extract B2B leads, business names, addresses, phone numbers, and emails.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Das Telefonbuch Scraper: Extract German B2B Leads",
+    "seoDescription": "Scrape Das Telefonbuch directory to extract comprehensive German business contacts, addresses, phone numbers, and industry categories for B2B lead generation.",
+    "categories": ["BUSINESS", "DATA_EXTRACTION", "LEAD_GENERATION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per business lead extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted German Businesses",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["name", "industry", "phone", "email", "url"]
+                    }
+                }
+            }
+        }
+    }
+}

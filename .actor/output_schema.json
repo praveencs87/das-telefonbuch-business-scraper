@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Das Telefonbuch Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Das Telefonbuch Leads",
+            "type": "string",
+            "description": "Dataset containing scraped German B2B leads",
+            "template": "default"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "title": "Das Telefonbuch Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Das Telefonbuch search URLs (e.g. https://www.dastelefonbuch.de/Suche/Restaurant/Berlin).",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.dastelefonbuch.de/Suche/Restaurant/Berlin"}],
+            "prefill": [{"url": "https://www.dastelefonbuch.de/Suche/Restaurant/Berlin"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of business leads to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Datacenter proxies (German IPs) recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true, "apifyProxyCountry": "DE" },
+            "prefill": { "useApifyProxy": true, "apifyProxyCountry": "DE" }
+        }
+    },
+    "required": ["startUrls"]
+}
